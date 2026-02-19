@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.PostMapper">
+    
+    <select id="selectAll" resultType="com.example.entity.Post">
+        SELECT 
+            p.*,
+            u.name as userName,
+            u.avatar as avatar
+        FROM post p
+        LEFT JOIN user u ON p.user_id = u.id
+        WHERE p.status = 1
+        ORDER BY p.create_time DESC
+    </select>
+    
+    <select id="selectById" resultType="com.example.entity.Post">
+        SELECT 
+            p.*,
+            u.name as userName,
+            u.avatar as avatar
+        FROM post p
+        LEFT JOIN user u ON p.user_id = u.id
+        WHERE p.id = #{id} AND p.status = 1
+    </select>
+    
+    <insert id="insert" parameterType="com.example.entity.Post" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO post (
+            user_id, title, content, create_time, update_time, reply_count, status
+        ) VALUES (
+            #{userId}, #{title}, #{content}, #{createTime}, #{updateTime}, #{replyCount}, #{status}
+        )
+    </insert>
+    
+    <update id="deleteById">
+        UPDATE post SET status = 0 WHERE id = #{id}
+    </update>
+    
+    <update id="incrementReplyCount">
+        UPDATE post SET reply_count = reply_count + 1 WHERE id = #{id}
+    </update>
+
+    <select id="selectList" resultType="com.example.entity.Post">
+        SELECT p.*, u.name as userName 
+        FROM post p
+        LEFT JOIN user u ON p.user_id = u.id
+        WHERE p.status = 1
+        <if test="post != null">
+            <if test="post.title != null and post.title != ''">
+                AND p.title LIKE CONCAT('%', #{post.title}, '%')
+            </if>
+            <if test="post.userId != null">
+                AND p.user_id = #{post.userId}
+            </if>
+        </if>
+        ORDER BY p.create_time DESC
+    </select>
+</mapper> 

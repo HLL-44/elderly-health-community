@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.ServiceOrderMapper">
+
+    <insert id="insert" parameterType="com.example.entity.ServiceOrder" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO service_order (
+            user_id, org_id, service_type, service_time,
+            status, amount, address, note
+        ) VALUES (
+            #{userId}, #{orgId}, #{serviceType}, #{serviceTime},
+            #{status}, #{amount}, #{address}, #{note}
+        )
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.ServiceOrder">
+        UPDATE service_order
+        <set>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="orgId != null">org_id = #{orgId},</if>
+            <if test="serviceType != null">service_type = #{serviceType},</if>
+            <if test="orderTime != null">order_time = #{orderTime},</if>
+            <if test="serviceTime != null">service_time = #{serviceTime},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="amount != null">amount = #{amount},</if>
+            <if test="address != null">address = #{address},</if>
+            <if test="note != null">note = #{note}</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <select id="selectById" resultType="com.example.entity.ServiceOrder">
+        SELECT so.*, u.name as userName, org.name as orgName 
+        FROM service_order so
+        LEFT JOIN user u ON so.user_id = u.id
+        LEFT JOIN service_org org ON so.org_id = org.id
+        WHERE so.id = #{id}
+    </select>
+
+    <select id="selectAll" resultType="com.example.entity.ServiceOrder">
+        SELECT so.*, u.name as userName, org.name as orgName 
+        FROM service_order so
+        LEFT JOIN user u ON so.user_id = u.id
+        LEFT JOIN service_org org ON so.org_id = org.id
+        <where>
+            <if test="userId != null">
+                AND so.user_id = #{userId}
+            </if>
+            <if test="userName != null and userName != ''">
+                AND u.name LIKE CONCAT('%', #{userName}, '%')
+            </if>
+            <if test="orgName != null and orgName != ''">
+                AND org.name LIKE CONCAT('%', #{orgName}, '%')
+            </if>
+            <if test="serviceType != null and serviceType != ''">
+                AND so.service_type = #{serviceType}
+            </if>
+            <if test="status != null">
+                AND so.status = #{status}
+            </if>
+        </where>
+        ORDER BY so.order_time DESC
+    </select>
+
+</mapper> 

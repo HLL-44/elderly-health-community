@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.HealthRecordMapper">
+
+    <sql id="Base_Column_List">
+        h.id, h.user_id, h.blood_pressure_high, h.blood_pressure_low, h.blood_sugar, h.heart_rate, h.record_time, h.note,
+        u.name as userName
+    </sql>
+
+    <insert id="insert" parameterType="com.example.entity.HealthRecord" useGeneratedKeys="true" keyProperty="id">
+        insert into health_record (user_id, blood_pressure_high, blood_pressure_low, blood_sugar, heart_rate, record_time, note)
+        values (#{userId}, #{bloodPressureHigh}, #{bloodPressureLow}, #{bloodSugar}, #{heartRate}, #{recordTime}, #{note})
+    </insert>
+
+    <delete id="deleteById" parameterType="java.lang.Integer">
+        delete from health_record where id = #{id}
+    </delete>
+
+    <update id="updateById" parameterType="com.example.entity.HealthRecord">
+        update health_record
+        <set>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="bloodPressureHigh != null">blood_pressure_high = #{bloodPressureHigh},</if>
+            <if test="bloodPressureLow != null">blood_pressure_low = #{bloodPressureLow},</if>
+            <if test="bloodSugar != null">blood_sugar = #{bloodSugar},</if>
+            <if test="heartRate != null">heart_rate = #{heartRate},</if>
+            <if test="recordTime != null">record_time = #{recordTime},</if>
+            <if test="note != null">note = #{note},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <select id="selectById" resultType="com.example.entity.HealthRecord">
+        select
+        <include refid="Base_Column_List"/>
+        from health_record h
+        left join user u on h.user_id = u.id
+        where h.id = #{id}
+    </select>
+
+    <select id="selectAll" resultType="com.example.entity.HealthRecord">
+        select
+        <include refid="Base_Column_List"/>
+        from health_record h
+        left join user u on h.user_id = u.id
+        <where>
+            <if test="userId != null">and h.user_id = #{userId}</if>
+            <if test="bloodPressureHigh != null">and h.blood_pressure_high = #{bloodPressureHigh}</if>
+            <if test="bloodPressureLow != null">and h.blood_pressure_low = #{bloodPressureLow}</if>
+            <if test="bloodSugar != null">and h.blood_sugar = #{bloodSugar}</if>
+            <if test="heartRate != null">and h.heart_rate = #{heartRate}</if>
+            <if test="recordTime != null">and h.record_time = #{recordTime}</if>
+        </where>
+        order by h.record_time desc
+    </select>
+
+    <select id="selectLatestByUserId" resultType="com.example.entity.HealthRecord">
+        select
+        <include refid="Base_Column_List"/>
+        from health_record h
+        left join user u on h.user_id = u.id
+        where h.user_id = #{userId}
+        order by h.record_time desc
+        limit 1
+    </select>
+
+    <select id="selectByUserId" resultType="com.example.entity.HealthRecord">
+        SELECT * FROM health_record 
+        WHERE user_id = #{userId}
+        ORDER BY record_time DESC
+    </select>
+
+</mapper> 

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.ReplyMapper">
+    
+    <select id="selectByPostId" resultType="com.example.entity.Reply">
+        SELECT 
+            r.*,
+            u.name as userName,
+            u.avatar as avatar
+        FROM reply r
+        LEFT JOIN user u ON r.user_id = u.id
+        WHERE r.post_id = #{postId} 
+        AND r.parent_id IS NULL 
+        AND r.status = 1
+        ORDER BY r.create_time ASC
+    </select>
+    
+    <select id="selectByParentId" resultType="com.example.entity.Reply">
+        SELECT 
+            r.*,
+            u.name as userName,
+            u.avatar as avatar
+        FROM reply r
+        LEFT JOIN user u ON r.user_id = u.id
+        WHERE r.parent_id = #{parentId} 
+        AND r.status = 1
+        ORDER BY r.create_time ASC
+    </select>
+    
+    <insert id="insert" parameterType="com.example.entity.Reply">
+        INSERT INTO reply (
+            post_id, user_id, parent_id, content, create_time, status
+        ) VALUES (
+            #{postId}, #{userId}, #{parentId}, #{content}, #{createTime}, #{status}
+        )
+    </insert>
+    
+    <update id="deleteById">
+        UPDATE reply SET status = 0 WHERE id = #{id}
+    </update>
+</mapper> 

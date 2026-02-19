@@ -1,0 +1,58 @@
+server:
+  port: 9090
+
+# 数据库配置
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: 123456
+    url: jdbc:mysql://localhost:3306/xm?useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&serverTimezone=GMT%2b8&allowPublicKeyRetrieval=true
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+  mail:
+    default-encoding: UTF-8
+    host: smtp.qq.com
+    port: 465
+    username: 846750243@qq.com  # QQ邮箱
+    password: yahjudteivnibeaj  # QQ邮箱SMTP授权码
+    protocol: smtps
+    properties:
+      mail:
+        smtp:
+          quitwait: false
+          allow8bitmime: true
+          ssl:
+            enable: true
+          auth: true
+          starttls:
+            enable: true
+            required: true
+
+# 配置mybatis实体和xml映射
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+  mapper-locations: classpath:mapper/*.xml
+
+fileBaseUrl: http://localhost:${server.port}
+
+# 阿里云OSS配置
+aliyun:
+  oss:
+    endpoint: oss-cn-beijing.aliyuncs.com  # OSS端点
+    accessKeyId: LTAI5tCxfxK7dMZLmGy7vVwm # 访问密钥ID
+    accessKeySecret: vOyHaO6HvYyxcxGS6mkRYdWN196QZD # 访问密钥密码
+    bucketName: shenyuceshi # 存储桶名称
+
+deepseek:
+  api-key: sk-bfc6a723707042cdb998debd707c0697
+
+health:
+  auto-appointment:
+    org-id: 1
+    service-type: 门诊
+    lead-hours: 2

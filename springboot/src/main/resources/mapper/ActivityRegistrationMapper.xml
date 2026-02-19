@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.ActivityRegistrationMapper">
+
+    <insert id="insert" parameterType="com.example.entity.ActivityRegistration" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO activity_registration (
+            activity_id, user_id, register_time, status
+        ) VALUES (
+            #{activityId}, #{userId}, #{registerTime}, #{status}
+        )
+    </insert>
+
+    <delete id="deleteById">
+        DELETE FROM activity_registration WHERE id = #{id}
+    </delete>
+
+    <update id="updateById" parameterType="com.example.entity.ActivityRegistration">
+        UPDATE activity_registration
+        <set>
+            <if test="activityId != null">activity_id = #{activityId},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="registerTime != null">register_time = #{registerTime},</if>
+            <if test="status != null">status = #{status}</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <select id="selectById" resultType="com.example.entity.ActivityRegistration">
+        SELECT ar.*, u.name as userName, ca.title as activityTitle
+        FROM activity_registration ar
+        LEFT JOIN user u ON ar.user_id = u.id
+        LEFT JOIN community_activity ca ON ar.activity_id = ca.id
+        WHERE ar.id = #{id}
+    </select>
+
+    <select id="selectAll" resultType="com.example.entity.ActivityRegistration">
+        SELECT ar.*, u.name as userName, ca.title as activityTitle
+        FROM activity_registration ar
+        LEFT JOIN user u ON ar.user_id = u.id
+        LEFT JOIN community_activity ca ON ar.activity_id = ca.id
+        <where>
+            <if test="userId != null">
+                AND ar.user_id = #{userId}
+            </if>
+            <if test="activityId != null">
+                AND ar.activity_id = #{activityId}
+            </if>
+            <if test="userName != null and userName != ''">
+                AND u.name LIKE CONCAT('%', #{userName}, '%')
+            </if>
+            <if test="activityTitle != null and activityTitle != ''">
+                AND ca.title LIKE CONCAT('%', #{activityTitle}, '%')
+            </if>
+            <if test="status != null">
+                AND ar.status = #{status}
+            </if>
+        </where>
+        ORDER BY ar.register_time DESC
+    </select>
+
+</mapper> 

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.ServiceOrgMapper">
+
+    <insert id="insert">
+        insert into service_org(name, logo, phone, address, type, description)
+        values(#{name}, #{logo}, #{phone}, #{address}, #{type}, #{description})
+    </insert>
+
+    <delete id="deleteById">
+        delete from service_org where id = #{id}
+    </delete>
+
+    <update id="updateById">
+        update service_org
+        <set>
+            <if test="name != null">
+                name = #{name},
+            </if>
+            <if test="logo != null">
+                logo = #{logo},
+            </if>
+            <if test="phone != null">
+                phone = #{phone},
+            </if>
+            <if test="address != null">
+                address = #{address},
+            </if>
+            <if test="type != null">
+                type = #{type},
+            </if>
+            <if test="description != null">
+                description = #{description},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <select id="selectById" resultType="com.example.entity.ServiceOrg">
+        select * from service_org where id = #{id}
+    </select>
+
+    <select id="selectAll" resultType="com.example.entity.ServiceOrg">
+        select * from service_org
+        <where>
+            <if test="name != null">
+                and name like concat('%', #{name}, '%')
+            </if>
+            <if test="type != null">
+                and type = #{type}
+            </if>
+        </where>
+    </select>
+
+</mapper> 

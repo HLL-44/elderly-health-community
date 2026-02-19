@@ -1,0 +1,145 @@
+/* 前台布局样式 */
+.front-header {
+  height: 60px;
+  background-color: white;
+  display: flex;
+  align-items: center;
+  padding: 0 40px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+}
+
+.front-header-left {
+  display: flex;
+  align-items: center;
+}
+
+.front-header-left img {
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+}
+
+.front-header-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.front-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 主体内容区域 */
+.main-body {
+  margin-top: 60px;
+  min-height: calc(100vh - 60px);
+  background-color: #f5f7fa;
+  padding: 20px;
+}
+
+/* 通用卡片样式 */
+.card {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 12px 0 rgba(0,0,0,0.05);
+}
+
+/* 标题样式 */
+.section-title {
+  font-size: 24px;
+  color: #303133;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.section-subtitle {
+  font-size: 16px;
+  color: #909399;
+  margin-bottom: 15px;
+}
+
+/* 按钮样式 */
+.primary-btn {
+  background-color: #ff7d00;
+  border-color: #ff7d00;
+  color: white;
+}
+
+.primary-btn:hover {
+  background-color: #ff9933;
+  border-color: #ff9933;
+  color: white;
+}
+
+/* 表格样式 */
+.table-container {
+  margin-top: 15px;
+}
+
+/* 分页样式 */
+.pagination {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+/* 表单样式 */
+.form-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* 搜索区域样式 */
+.search-area {
+  margin-bottom: 20px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* 状态标签样式 */
+.status-tag {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.status-tag.success {
+  background-color: #e1f3d8;
+  color: #67c23a;
+}
+
+.status-tag.warning {
+  background-color: #fdf6ec;
+  color: #e6a23c;
+}
+
+.status-tag.danger {
+  background-color: #fef0f0;
+  color: #f56c6c;
+}
+
+/* 响应式布局 */
+@media (max-width: 768px) {
+  .front-header {
+    padding: 0 20px;
+  }
+  
+  .main-body {
+    padding: 10px;
+  }
+  
+  .form-container {
+    padding: 10px;
+  }
+} 

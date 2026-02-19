@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.HealthReportMapper">
+    
+    <insert id="insert" parameterType="com.example.entity.HealthReport" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO health_report (
+            user_id, report_content, record_time, note
+        ) VALUES (
+            #{userId}, #{reportContent}, #{recordTime}, #{note}
+        )
+    </insert>
+    
+    <select id="selectLatestByUserId" resultType="com.example.entity.HealthReport">
+        SELECT * FROM health_report 
+        WHERE user_id = #{userId} 
+        ORDER BY record_time DESC 
+        LIMIT 1
+    </select>
+    
+    <select id="selectList" resultType="com.example.entity.HealthReport">
+        SELECT 
+            hr.*,
+            u.name as userName
+        FROM health_report hr
+        LEFT JOIN user u ON hr.user_id = u.id
+        WHERE 1=1
+        <if test="healthReport != null">
+            <if test="healthReport.userId != null">
+                AND hr.user_id = #{healthReport.userId}
+            </if>
+            <if test="healthReport.userName != null and healthReport.userName != ''">
+                AND u.name LIKE CONCAT('%', #{healthReport.userName}, '%')
+            </if>
+        </if>
+        ORDER BY hr.record_time DESC
+    </select>
+
+</mapper> 
