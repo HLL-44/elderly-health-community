@@ -3,6 +3,8 @@ server:
 
 # 数据库配置
 spring:
+  profiles:
+    active: dev
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     username: root
@@ -44,8 +46,8 @@ fileBaseUrl: http://localhost:${server.port}
 aliyun:
   oss:
     endpoint: oss-cn-beijing.aliyuncs.com  # OSS端点
-    accessKeyId: LTAI5tCxfxK7dMZLmGy7vVwm # 访问密钥ID
-    accessKeySecret: vOyHaO6HvYyxcxGS6mkRYdWN196QZD # 访问密钥密码
+    accessKeyId: "" # 访问密钥ID
+    accessKeySecret: "" # 访问密钥密码
     bucketName: shenyuceshi # 存储桶名称
 
 deepseek:
